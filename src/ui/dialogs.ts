@@ -3,6 +3,7 @@ import { sfx } from '../audio';
 import { seo } from '../data';
 import { getLocale, t } from '../i18n';
 import { esc } from './about';
+import { guideHtml } from './guide';
 
 /** ダイアログを開き、押された data-v の値を返す（Esc で閉じたら 'cancel'） */
 export function openDialog(html: string, cls = '', onOpen?: (d: HTMLDialogElement) => void): Promise<string> {
@@ -20,6 +21,7 @@ export function openDialog(html: string, cls = '', onOpen?: (d: HTMLDialogElemen
       resolve(d.returnValue || 'cancel');
     });
     d.showModal();
+    d.scrollTop = 0; // 開くと下のボタンが選ばれ、そこまで動いてしまうため、上に戻す
     onOpen?.(d);
   });
 }
@@ -31,5 +33,5 @@ export async function confirmDialog(text: string): Promise<boolean> {
 }
 export function rulesDialog(): void {
   sfx.tap();
-  void openDialog(`<h2>${esc(t('rules'))}</h2><ol class="rules">${seo.pages[getLocale()].rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ol><div class="row">${button('ok', t('ok'))}</div>`);
+  void openDialog(`<h2>${esc(t('rules'))}</h2>${guideHtml()}<ol class="rules">${seo.pages[getLocale()].rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ol><div class="row">${button('ok', t('ok'))}</div>`, 'howto');
 }

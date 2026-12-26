@@ -47,7 +47,6 @@ export async function showResult(st: State, mode: Mode, heading: string): Promis
       },
       () => img.remove(),
     );
-    d.scrollTop = 0;
   });
   return v === 'again' || v === 'title' ? v : 'board';
 }

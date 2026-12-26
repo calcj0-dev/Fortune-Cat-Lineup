@@ -1,9 +1,10 @@
 // 画面のテスト（設計書 9章）：幅 360・390・1100px で、全部の相手・四角ルールあり／なしを最後まで遊ぶ。
 // 使い方：npm run build のあと node tools/screens.mjs [写真を置くフォルダ]。8つのブラウザで同時に動かす
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { launch, serveDist } from './browser.mjs';
 
+const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf-8'));
 const outDir = process.argv[2];
 if (outDir) mkdirSync(outDir, { recursive: true });
 const cases = [];
@@ -54,7 +55,7 @@ async function runner(port) {
         await page.goto(srv.url + c.path); // 選んだものを覚えているか
         check(await page.eval(`document.querySelector('[data-set="${c.mode}"]').getAttribute('aria-pressed') === 'true' && document.querySelector('[data-set="${c.sq ? 'on' : 'off'}"]').getAttribute('aria-pressed') === 'true'`), '設定を覚えていない');
         check(await page.eval('document.documentElement.scrollWidth <= innerWidth'), 'タイトルが横にはみ出す');
-        check((await page.eval(`document.querySelector('.ver').textContent`)) === 'v0.1.0', '版');
+        check((await page.eval(`document.querySelector('.ver').textContent`)) === `v${version}`, '版');
         await shot('title');
         // 始めてすぐやめて始め直す：前の対局の予約が動かない
         await page.eval(`(async () => { document.getElementById('start').click(); await __sleep(125); document.getElementById('quit').click(); document.getElementById('start').click(); return true; })()`);
@@ -69,13 +70,17 @@ async function runner(port) {
           check(await page.eval(`!!document.querySelector('dialog .ask')`), '対局中の言語の確認が出ない');
           await page.eval(`document.querySelector('dialog [data-v="no"]').click(); document.getElementById('g-rules').click(); __sleep(20)`);
           check((await page.eval(`document.querySelectorAll('dialog .rules li').length`)) === 5, '遊び方が出ない');
+          check((await page.eval(`document.querySelectorAll('dialog .g-pair').length`)) === 4, '4種類の絵が出ない');
+          check(await page.eval(`(() => { const d = document.querySelector('dialog'); return d.scrollWidth <= d.clientWidth; })()`), '遊び方が横にはみ出す');
+          check(await page.eval(`document.querySelector('dialog').scrollTop === 0`), '遊び方が上から開かない');
+          await shot('rules');
           await page.eval(`document.querySelector('dialog [data-v="ok"]').click(); __sleep(20)`);
         }
         if (c.mode === 'two') check(await page.eval(`getComputedStyle(document.querySelector('.bar1')).transform === 'matrix(-1, 0, 0, -1, 0, 0)'`), '2人目の帯が逆さでない');
         const r = await page.eval(PLAY(99));
         check(r.end === 'result', `最後まで進まない（${r.end}）`);
         check(!r.overflow && !mid.overflow, '対局が横にはみ出す');
-        await page.eval('__sleep(700)');
+        await page.eval(`(async () => { for (let i = 0; i < 100 && !document.querySelector('.res-img')?.naturalWidth; i++) await __sleep(50); await __sleep(200); })()`); // 画像ができるまで最長5秒
         check(await page.eval(`document.querySelector('.res-img').naturalWidth === 1200 && document.querySelector('.res-img').naturalHeight === 630`), 'シェア画像が無い');
         check(await page.eval(`(() => { const a = document.querySelector('dialog textarea'); a.value = 'TEST'; a.dispatchEvent(new Event('input')); return document.getElementById('r-x').href.includes('text=TEST&url='); })()`), '直した文が X に入らない');
         check(await page.eval(`document.querySelector('dialog .portal a').href.includes('utm_campaign=result')`), 'まとめサイトのリンク');

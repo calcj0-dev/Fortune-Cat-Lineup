@@ -8,6 +8,7 @@ import { load, save } from '../storage';
 import { aboutHtml, esc } from './about';
 import { catSvg } from './art';
 import { rulesDialog } from './dialogs';
+import { guideHtml } from './guide';
 
 const MODES: readonly Mode[] = [...LEVELS, 'two'];
 
@@ -24,7 +25,7 @@ export function renderTitle(root: HTMLElement, onStart: (mode: Mode, sq: boolean
     `<h2 class="label">${esc(t('squareRule'))}</h2>${seg('sq', [['off', t('off')], ['on', t('on')]])}` +
     `<button class="btn start" id="start">${esc(t('start'))}</button></section>` +
     `<div class="links"><button class="pill" id="rules">${esc(t('rules'))}</button><a href="${esc(portalUrl('title'))}">${esc(t('portal'))}</a></div>` +
-    `${aboutHtml(seo.pages[getLocale()])}</main>`;
+    `${aboutHtml(seo.pages[getLocale()], guideHtml())}</main>`;
   const mark = () =>
     root.querySelectorAll<HTMLElement>('[data-set]').forEach((b) => {
       const v = b.dataset.set;

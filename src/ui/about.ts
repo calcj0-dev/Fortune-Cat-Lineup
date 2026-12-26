@@ -5,11 +5,11 @@ export type AboutPage = { intro: { h: string; p: string[] }; rulesH: string; rul
 
 export const esc = (s: string): string => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
-export function aboutHtml(pg: AboutPage): string {
+export function aboutHtml(pg: AboutPage, figure = ''): string {
   return (
     `<section class="about">` +
     `<h2>${esc(pg.intro.h)}</h2>${pg.intro.p.map((p) => `<p>${esc(p)}</p>`).join('')}` +
-    `<h2>${esc(pg.rulesH)}</h2><ol>${pg.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ol>` +
+    `<h2>${esc(pg.rulesH)}</h2>${figure}<ol>${pg.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ol>` +
     `<h2>${esc(pg.faqH)}</h2><dl>${pg.faq.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join('')}</dl>` +
     `</section>`
   );

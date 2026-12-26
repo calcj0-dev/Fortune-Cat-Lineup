@@ -3,7 +3,9 @@ import { config, cpuParams, dataErrors, messages, portalUrl, seo, validateData }
 import { DEFAULT_PARAMS } from '../src/core/cpu';
 import { catName, featurePhrase } from '../src/i18n';
 import { shareText, type Outcome } from '../src/share/share';
+import { shared } from '../src/core/rules';
 import { catSvg } from '../src/ui/art';
+import { EXAMPLE, PAIRS } from '../src/ui/guide';
 
 const over = (winner: 0 | 1 | null): Outcome =>
   winner === null ? { winner, draw: true, placed: 16, lines: [] } : { winner, draw: false, placed: 9, lines: [[[0, 1, 2, 3], [[8, 1], [4, 1]]]] };
@@ -37,6 +39,11 @@ describe('シェアの文（D7）', () => {
 });
 
 describe('招き猫の絵と言葉', () => {
+  it('遊び方の絵：2匹はその特徴だけが違い、例の4匹は小判だけが同じ', () => {
+    expect(PAIRS.map(({ cats: [a, b] }) => a ^ b)).toEqual([8, 4, 2, 1]);
+    expect(PAIRS.map(({ cats: [a, b] }) => a - b)).toEqual([8, 4, 2, 1]);
+    expect(shared(EXAMPLE)).toEqual([[1, 1]]);
+  });
   it('16匹の絵と名前がすべて違う', () => {
     const all = Array.from({ length: 16 }, (_, p) => p);
     expect(new Set(all.map((p) => catSvg(p))).size).toBe(16);

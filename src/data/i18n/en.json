@@ -59,5 +59,8 @@
  "boardLabel": "Board",
  "shareText": "Text to share",
  "imageAlt": "Result image",
- "thinkTime": "Strong CPU thinking time: up to {ms} ms"
+ "thinkTime": "Strong CPU thinking time: up to {ms} ms",
+ "guideTraits": "Cats differ in 4 ways",
+ "guideExample": "Winning example: all four have a coin",
+ "guideExampleNote": "Size, color and paw can all differ. One shared trait is enough!"
 }

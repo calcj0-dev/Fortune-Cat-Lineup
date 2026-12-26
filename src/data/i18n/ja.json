@@ -59,5 +59,8 @@
  "boardLabel": "盤",
  "shareText": "シェアする文",
  "imageAlt": "結果の画像",
- "thinkTime": "「つよい」が考えた時間：最大 {ms} ミリ秒"
+ "thinkTime": "「つよい」が考えた時間：最大 {ms} ミリ秒",
+ "guideTraits": "招き猫の違いは4種類",
+ "guideExample": "そろった例：4匹とも「小判あり」",
+ "guideExampleNote": "大きさ・色・手がばらばらでも、1つ同じなら勝ち！"
 }
