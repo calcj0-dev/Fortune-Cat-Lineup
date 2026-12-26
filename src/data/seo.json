@@ -1,0 +1,125 @@
+{
+ "note": "検索とシェアのための文言（D10）。元のゲームの名前・似た言葉は使わない（banned_words.json でテスト）。本番は / が日本語、/en/ が英語（D9）",
+ "baseUrl": "https://fortune-cat-lineup.vercel.app",
+ "baseUrlProvisional": true,
+ "ogImage": "/og.png",
+ "pages": {
+  "ja": {
+   "path": "/",
+   "htmlLang": "ja",
+   "ogLocale": "ja_JP",
+   "title": "福ねこならべ｜招き猫を4つそろえるボードゲーム（無料・CPU対戦）",
+   "description": "16匹の招き猫を4×4の盤にならべ、同じ特徴を4匹そろえたら勝ち。ただし置く招き猫は相手が選んで渡します。CPU対戦（3段階）も、1台のスマホで向かい合う2人対戦もOK。無料・登録不要。",
+   "targetWords": [
+    "招き猫 ゲーム",
+    "4つそろえる ゲーム",
+    "2人用 ボードゲーム 無料",
+    "頭脳ゲーム",
+    "ボードゲーム CPU対戦",
+    "福ねこならべ"
+   ],
+   "intro": {
+    "h": "どんなゲーム？",
+    "p": [
+     "大きい・小さい、白・黒、右手・左手、小判あり・なし。16匹の招き猫は、4つの特徴の組み合わせがみんな違います。",
+     "縦・横・斜めのどこかに、同じ特徴の招き猫を4匹ならべた人の勝ち。",
+     "ただし、自分が置く招き猫は相手が選んで渡します。相手に勝たせない1匹を選べるかが勝負です。"
+    ]
+   },
+   "rulesH": "遊び方",
+   "rules": [
+    "4×4の盤と、特徴の組み合わせがすべて違う16匹の招き猫で遊びます。",
+    "自分の番では、相手が渡してくれた招き猫を空いているマスに置きます。置いたら、次に相手が置く招き猫を残りから選んで渡します。",
+    "縦・横・斜めのどこかに、同じ特徴を1つでも持つ招き猫が4匹ならんだら、置いた人の勝ちです。色がそろっても、手がそろっても、小判がそろってもOK。",
+    "16匹置いてもそろわなければ引き分けです。",
+    "「四角（2×2）でも勝ち」を「あり」にすると、2×2の四角に4匹そろっても勝ちになります。"
+   ],
+   "faqH": "よくある質問",
+   "faq": [
+    {
+     "q": "無料で遊べますか？",
+     "a": "はい、無料です。登録もダウンロードもいりません。"
+    },
+    {
+     "q": "何人で遊べますか？",
+     "a": "2人用です。1人なら CPU（やさしい・ふつう・つよい）と、2人なら1台のスマホやタブレットを机に置いて向かい合って遊べます。"
+    },
+    {
+     "q": "「右手」はどちらの手ですか？",
+     "a": "招き猫自身の右手です。画面で向かって見ると左側に上がっています。"
+    }
+   ]
+  },
+  "en": {
+   "path": "/en/",
+   "htmlLang": "en",
+   "ogLocale": "en_US",
+   "title": "Fortune Cat Lineup – Line Up 4 Lucky Cats (Free Board Game vs Computer)",
+   "description": "Line up four lucky cats that share a trait – but your opponent picks the cat you place. A free two-player strategy board game: play the computer or a friend on one device.",
+   "targetWords": [
+    "lucky cat game",
+    "two player strategy game online",
+    "board game vs computer",
+    "4 in a row strategy",
+    "Fortune Cat Lineup"
+   ],
+   "intro": {
+    "h": "What is it?",
+    "p": [
+     "Big or small, white or black, right or left paw up, coin or no coin: each of the 16 fortune cats is a different mix of four traits.",
+     "Line up four cats that share any one trait – in a row, column or diagonal – and you win.",
+     "The twist: your opponent chooses the cat you place. Can you hand over a cat that won't let them win?"
+    ]
+   },
+   "rulesH": "How to play",
+   "rules": [
+    "Play on a 4×4 board with 16 fortune cats, each a different mix of four traits.",
+    "On your turn, place the cat your opponent handed you on any empty square. Then pick the cat your opponent must place next.",
+    "Whoever places the fourth cat in a row, column or diagonal that shares at least one trait wins – same color, same raised paw, same coin, anything.",
+    "If all 16 cats are placed with no line, it's a draw.",
+    "Set “Squares (2×2) win too” to On and four matching cats in any 2×2 square also win."
+   ],
+   "faqH": "FAQ",
+   "faq": [
+    {
+     "q": "Is it free?",
+     "a": "Yes. No sign-up, no download."
+    },
+    {
+     "q": "How many players?",
+     "a": "Two. Play the computer (easy, normal, strong) or put one phone or tablet on the table and face a friend."
+    },
+    {
+     "q": "Which paw is the “right paw”?",
+     "a": "The cat's own right paw – it appears on your left as you look at the screen."
+    }
+   ]
+  }
+ },
+ "structuredData": {
+  "@type": "VideoGame",
+  "genre": [
+   "Board game",
+   "Strategy"
+  ],
+  "gamePlatform": [
+   "Web browser"
+  ],
+  "playMode": [
+   "SinglePlayer",
+   "MultiPlayer"
+  ],
+  "numberOfPlayers": {
+   "minValue": 1,
+   "maxValue": 2
+  },
+  "offers": {
+   "price": 0,
+   "priceCurrency": "JPY"
+  },
+  "author": {
+   "name": "Ted App Lab",
+   "url": "https://app-lab-rust.vercel.app"
+  }
+ }
+}

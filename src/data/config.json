@@ -1,0 +1,122 @@
+{
+ "note": "版は package.json だけに書く",
+ "board": 4,
+ "pieces": 16,
+ "features": [
+  {
+   "bit": 8,
+   "ja": [
+    "大きい",
+    "小さい"
+   ],
+   "en": [
+    "big",
+    "small"
+   ],
+   "name": {
+    "ja": [
+     "大",
+     "小"
+    ],
+    "en": [
+     "Big",
+     "Small"
+    ]
+   }
+  },
+  {
+   "bit": 4,
+   "ja": [
+    "白い",
+    "黒い"
+   ],
+   "en": [
+    "white",
+    "black"
+   ],
+   "name": {
+    "ja": [
+     "白",
+     "黒"
+    ],
+    "en": [
+     "White",
+     "Black"
+    ]
+   }
+  },
+  {
+   "bit": 2,
+   "ja": [
+    "右手を上げた",
+    "左手を上げた"
+   ],
+   "en": [
+    "right-paw",
+    "left-paw"
+   ],
+   "name": {
+    "ja": [
+     "右手",
+     "左手"
+    ],
+    "en": [
+     "Right paw",
+     "Left paw"
+    ]
+   }
+  },
+  {
+   "bit": 1,
+   "ja": [
+    "小判を持った",
+    "小判なしの"
+   ],
+   "en": [
+    "coin",
+    "no-coin"
+   ],
+   "name": {
+    "ja": [
+     "小判あり",
+     "小判なし"
+    ],
+    "en": [
+     "Coin",
+     "No coin"
+    ]
+   }
+  }
+ ],
+ "rightPawNote": "右手＝招き猫自身の右手（画面で向かって左に上がる）",
+ "squareRuleDefault": false,
+ "cpu": {
+  "easy": {
+   "missWin": 0.5,
+   "badGift": 0.3333
+  },
+  "normal": {
+   "lookahead": 1
+  },
+  "strong": {
+   "exactEmpty": 9,
+   "nodeLimit": 300000
+  }
+ },
+ "cpuDelayMs": 450,
+ "share": {
+  "url": {
+   "ja": "https://fortune-cat-lineup.vercel.app/",
+   "en": "https://fortune-cat-lineup.vercel.app/en/"
+  },
+  "hashtag": {
+   "ja": "#福ねこならべ",
+   "en": ""
+  },
+  "image": [
+   1200,
+   630
+  ]
+ },
+ "portal": "https://app-lab-rust.vercel.app/?utm_source=fortune-cat-lineup&utm_medium=referral&utm_campaign={title|result}"
+}
